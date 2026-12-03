@@ -2194,20 +2194,18 @@ a {
         grid-template-columns: 1fr;
     }
 }
-/* Mobile Viewport & Folio Slips Overflow Fix */
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
 
+/* Mobile Layout Fix — Keep Submit Buttons Visible */
 @media (max-width: 768px) {
-    header, main, footer, section, .container, .folio-slips-bar, .wish-card {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
+    body {
+        overflow-x: clip;
     }
 
-    /* Make the 13 wish tabs scroll smoothly instead of stretching the page */
+    .wish-card, .card, form {
+        max-width: 100%;
+    }
+
+    /* Make the 13 wish tabs scroll horizontally inside their own box */
     .folio-slips-list, .slip-tabs, [role="tablist"] {
         display: flex;
         flex-wrap: nowrap;
@@ -2221,5 +2219,22 @@ html, body {
     .folio-slips-list > *, .slip-tabs > *, [role="tablist"] > * {
         flex: 0 0 auto;
         white-space: nowrap;
+    }
+
+    /* Stack action & submit buttons cleanly on narrow screens */
+    .btn-row, .wish-actions, .form-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .btn-row .btn, .wish-actions .btn, .form-actions .btn, button[type="submit"] {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        visibility: visible;
+        opacity: 1;
     }
 }
