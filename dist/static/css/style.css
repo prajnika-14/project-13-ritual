@@ -2194,3 +2194,32 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* Mobile Viewport & Folio Slips Overflow Fix */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    header, main, footer, section, .container, .folio-slips-bar, .wish-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Make the 13 wish tabs scroll smoothly instead of stretching the page */
+    .folio-slips-list, .slip-tabs, [role="tablist"] {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        gap: 8px;
+        padding-bottom: 6px;
+    }
+
+    .folio-slips-list > *, .slip-tabs > *, [role="tablist"] > * {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
