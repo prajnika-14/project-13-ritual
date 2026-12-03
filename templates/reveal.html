@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}The Final Wish Reveal — Project 13{% endblock %}
+
+{% block content %}
+<section class="dark-plum-section reveal-sanctuary">
+    <div class="celestial-backdrop" aria-hidden="true"></div>
+    <div class="container narrow-container">
+
+        <!-- Guard if fewer than 12 wishes released -->
+        <div class="sanctuary-notice-card" id="revealLockedCard" hidden>
+            <p class="eyebrow gold-text">Not Yet Unlocked</p>
+            <h1>Twelve Wishes Must Be Released First</h1>
+            <p id="revealLockedMessage">
+                You have released <span id="revealReleasedCount">0</span> of 12 wishes. Return each evening until only one folded slip remains.
+            </p>
+            <a href="{{ url_for('nightly') }}" class="btn btn-gold">Return to Nightly Ritual</a>
+        </div>
+
+        <!-- Cinematic Final Reveal Stage -->
+        <div id="revealUnlockedStage" hidden>
+            <header class="reveal-header fade-in-up">
+                <p class="eyebrow gold-text">The Thirteenth Wish</p>
+                <h1 class="reveal-hero-title">One wish remains.</h1>
+                <p class="reveal-subtitle">
+                    Twelve intentions have been entrusted to the universe. Break the wax seal to read the single wish entrusted to you.
+                </p>
+            </header>
+
+            <!-- Interactive Unfolding Envelope / Parchment -->
+            <div class="unfolding-stage" id="unfoldingStage">
+                <div class="envelope-wrapper" id="finalEnvelope">
+                    <div class="envelope-flap"></div>
+                    <button type="button" class="break-seal-btn" id="breakWaxSealBtn" aria-label="Break wax seal and unfold your final wish">
+                        <span class="wax-seal-emblem large"><span>XIII</span></span>
+                        <span class="break-seal-caption">Touch to break the seal</span>
+                    </button>
+
+                    <!-- Unfolded Letter Inside -->
+                    <article class="unfolded-letter" id="unfoldedLetter" aria-live="polite">
+                        <p class="letter-eyebrow">Your Guiding Wish for {{ current_year + 1 if current_year else 'the Year Ahead' }}</p>
+
+                        <!-- Digital / Hybrid Mode Shows Actual Text -->
+                        <div id="digitalFinalWishDisplay">
+                            <blockquote class="final-wish-text" id="finalWishTextContent"></blockquote>
+                        </div>
+
+                        <!-- Physical Mode Allows Transcribing the Surviving Paper Slip -->
+                        <div id="physicalFinalWishInputBox" hidden>
+                            <p class="physical-reveal-prompt">
+                                Open the single folded slip remaining in your physical container and transcribe it below to keep it in your Wish Vault:
+                            </p>
+                            <textarea id="physicalFinalWishTextarea" class="handwritten-input compact" rows="3" placeholder="Write the wish from your final slip..."></textarea>
+                            <button type="button" class="btn btn-primary" id="savePhysicalFinalWishBtn">Save My Final Wish</button>
+                        </div>
+
+                        <p class="reveal-mantra">
+                            &ldquo;Your other twelve wishes have been released. This one is yours to nurture.&rdquo;
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Post-Reveal Action & Commitment Card -->
+            <div class="post-reveal-commitment parchment-surface" id="postRevealCommitment" hidden>
+                <h2>Make It Real This Year</h2>
+                <p>
+                    Unlike the twelve wishes you surrendered, this wish grows through your choices, patience, and small steps. Turn it into a living intention in your Wish Vault.
+                </p>
+
+                <form id="initialGoalForm" class="stack-form">
+                    <label for="firstMilestoneInput">First small step or milestone</label>
+                    <input type="text" id="firstMilestoneInput" placeholder="e.g., Dedicate Sunday mornings to practicing...">
+
+                    <label for="firstReflectionInput">Your opening reflection</label>
+                    <textarea id="firstReflectionInput" rows="3" placeholder="Why does this wish matter to me right now?"></textarea>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Save to My Wish Vault</button>
+                        <a href="{{ url_for('share') }}?card=final" class="btn btn-outline">Create Keepsake Card</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ritual.js') }}"></script>
+{% endblock %}

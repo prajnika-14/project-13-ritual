@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Begin Your Ritual — Project 13{% endblock %}
+
+{% block content %}
+<section class="section-parchment ritual-intro-section">
+    <div class="container narrow-container">
+        <div class="letter-sheet fade-in-up">
+            <div class="wax-seal-header" aria-hidden="true">
+                <div class="wax-seal-emblem small"><span>XIII</span></div>
+            </div>
+
+            <p class="eyebrow centered">Step One &middot; Quiet Preparation</p>
+            <h1 class="letter-title">Before the year begins, take a moment for yourself.</h1>
+
+            <div class="letter-body">
+                <p>
+                    Set aside the noise of resolutions and rigid checklists. The 13 Wishes Ritual asks only for honesty: thirteen things you genuinely hope to experience, learn, release, or build in the year ahead.
+                </p>
+                <p>
+                    You do not need an account to begin. Your words stay private on your device. When you finish writing all thirteen, they will be folded and sealed—so when the twelve nights begin, you will not know which twelve are released and which single wish will return to you.
+                </p>
+            </div>
+
+            <div class="prompts-parchment-box">
+                <h2 class="prompts-heading">Optional Reflections (If You Need a Spark)</h2>
+                <p class="prompts-sub">Use these only if they help—you are free to write any thirteen wishes in your own words.</p>
+                <ul class="prompts-list">
+                    <li>What do I want to experience?</li>
+                    <li>What do I want to learn?</li>
+                    <li>What do I want to change?</li>
+                    <li>What do I want to let into my life?</li>
+                    <li>What would make me genuinely happy?</li>
+                </ul>
+            </div>
+
+            <div class="begin-actions">
+                <a href="{{ url_for('wishes') }}" class="btn btn-primary btn-large" id="startWritingWishesBtn">Open the 13-Page Journal</a>
+                <a href="{{ url_for('ritual') }}?directPhysical=1" class="btn btn-outline">I am using physical paper at home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}
+{% if section == 'privacy' %}Privacy Policy — Project 13
+{% elif section == 'terms' %}Terms of Use — Project 13
+{% elif section == 'contact' %}Contact — Project 13
+{% elif section == '404' %}Page Not Found — Project 13
+{% else %}About the Ritual — Project 13{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="section-parchment">
+    <div class="container narrow-container">
+        <article class="letter-sheet">
+            {% if section == 'privacy' %}
+                <p class="eyebrow">Privacy &amp; Sanctuary Design</p>
+                <h1 class="letter-title">Privacy Policy</h1>
+                <div class="letter-body">
+                    <p><strong>1. Private by Default:</strong> Project 13 is designed so you can complete the entire 13 Wishes Ritual without creating an account. In guest mode, all wishes, release histories, and reflections remain exclusively inside your browser&rsquo;s local storage.</p>
+                    <p><strong>2. Physical Mode Zero-Knowledge:</strong> If you choose Physical Mode, you never enter wish text into the website at all.</p>
+                    <p><strong>3. Blind Nightly Selection:</strong> During Digital and Hybrid modes, the nightly draw selects an index at random without displaying the wish text to anyone.</p>
+                    <p><strong>4. Optional Cloud Sync &amp; Row Level Security:</strong> If you optionally register an account to sync across devices, your wish payload is encrypted client-side before upload and protected by PostgreSQL Row Level Security (RLS) so only your authenticated session can access your record.</p>
+                    <p><strong>5. Full Data Control:</strong> You may export a JSON backup of your ritual or permanently erase all local data at any time from the footer or Sanctuary modal.</p>
+                </div>
+
+            {% elif section == 'terms' %}
+                <p class="eyebrow">Terms &amp; Symbolic Framing</p>
+                <h1 class="letter-title">Terms of Use</h1>
+                <div class="letter-body">
+                    <p><strong>Symbolic Purpose:</strong> Project 13 is a contemplative digital journal inspired by the traditional 13 Wishes New Year practice. It is offered strictly as a symbolic and reflective experience and makes no guarantees regarding external events or outcomes.</p>
+                    <p><strong>Fire Safety Responsibility:</strong> Users participating in Physical or Hybrid modes who burn physical slips of paper do so at their own responsibility and must follow standard fire safety precautions in a fireproof container.</p>
+                    <p><strong>Your Content:</strong> You retain complete ownership of everything you write in your journal and Wish Vault.</p>
+                </div>
+
+            {% elif section == 'contact' %}
+                <p class="eyebrow">Correspondence</p>
+                <h1 class="letter-title">Contact the Sanctuary</h1>
+                <div class="letter-body">
+                    <p>Have a question about the 13 Wishes tradition, privacy architecture, or accessibility?</p>
+                    <p>Write to us at <strong>project13ritual@gmail.com</strong> or export your diagnostic state from the Guest Sanctuary panel.</p>
+                </div>
+
+            {% elif section == '404' %}
+                <p class="eyebrow">404 &middot; Quiet Page</p>
+                <h1 class="letter-title">This page has dissolved into the night.</h1>
+                <div class="letter-body">
+                    <p>The link you followed does not exist, though your ritual progress remains safe.</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Return to the Sanctuary</a>
+                </div>
+
+            {% else %}
+                <p class="eyebrow">About the Tradition</p>
+                <h1 class="letter-title">About the 13 Wishes Ritual</h1>
+                <div class="letter-body" id="how-it-works">
+                    <p>
+                        Across Central Europe and beyond, the twelve nights between Christmas and Epiphany—often called the <em>Rauhn&auml;chte</em> or Twelve Nights—have long been treated as a quiet threshold outside ordinary time.
+                    </p>
+                    <p>
+                        In the 13 Wishes tradition, you write thirteen wishes on separate slips of paper before the nights begin, fold them identically, and place them together. Each evening for twelve nights, you draw one slip without looking and burn it—symbolically entrusting that wish to the universe.
+                    </p>
+                    <p>
+                        On the thirteenth day, one slip remains unopened. That final wish is not surrendered; it is revealed to you as the single intention you are called to nurture with your own hands, choices, and patience throughout the coming year.
+                    </p>
+                    <p>
+                        <strong>Accessibility &amp; Inclusivity:</strong> Project 13 presents this tradition in an open, non-dogmatic spirit welcoming people of every background, culture, and belief system.
+                    </p>
+                    <div class="begin-actions">
+                        <a href="{{ url_for('begin') }}" class="btn btn-primary">Begin Your Ritual</a>
+                    </div>
+                </div>
+            {% endif %}
+        </article>
+    </div>
+</section>
+{% endblock %}

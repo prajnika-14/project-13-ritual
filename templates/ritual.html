@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Choose Your Ritual — Project 13{% endblock %}
+
+{% block content %}
+<section class="section-parchment">
+    <div class="container">
+        <div class="section-header-centered fade-in-up">
+            <p class="eyebrow">Step Two &middot; Configure Your Ceremony</p>
+            <h1 class="section-title">Choose Your Ritual</h1>
+            <p class="section-intro">
+                Your wishes are sealed. Decide how you will release twelve wishes over the coming twelve nights, and select the evening your ritual begins.
+            </p>
+        </div>
+
+        <form id="ritualConfigForm" class="ritual-config-wrapper">
+            <!-- Three Participation Modes -->
+            <div class="modes-selection-grid" role="radiogroup" aria-label="Ritual participation method">
+                <label class="mode-choice-card" for="modePhysical">
+                    <input type="radio" name="ritualMode" id="modePhysical" value="physical">
+                    <div class="mode-choice-inner">
+                        <div class="mode-choice-header">
+                            <span class="mode-badge">Option A</span>
+                            <span class="radio-indicator" aria-hidden="true"></span>
+                        </div>
+                        <h2>Physical Ritual</h2>
+                        <p>
+                            Write your 13 wishes on real slips of paper and place them folded in a bowl or envelope. Each night, draw one blindly and burn it safely at home.
+                        </p>
+                        <ul class="mode-features">
+                            <li>Nightly countdown &amp; ceremony prompt</li>
+                            <li>One-tap confirmation after physical release</li>
+                            <li>Zero wish text stored online</li>
+                        </ul>
+                    </div>
+                </label>
+
+                <label class="mode-choice-card" for="modeDigital">
+                    <input type="radio" name="ritualMode" id="modeDigital" value="digital" checked>
+                    <div class="mode-choice-inner">
+                        <div class="mode-choice-header">
+                            <span class="mode-badge">Option B</span>
+                            <span class="radio-indicator" aria-hidden="true"></span>
+                        </div>
+                        <h2>Digital Ritual</h2>
+                        <p>
+                            Use the 13 wishes you sealed in Project 13. Each night, the sanctuary randomly draws one unseen wish and dissolves it in candlelight and golden embers.
+                        </p>
+                        <ul class="mode-features">
+                            <li>Cryptographically blind random draw</li>
+                            <li>Interactive candle flame &amp; burning parchment</li>
+                            <li>Automatic reveal of your 13th wish</li>
+                        </ul>
+                    </div>
+                </label>
+
+                <label class="mode-choice-card" for="modeHybrid">
+                    <input type="radio" name="ritualMode" id="modeHybrid" value="hybrid">
+                    <div class="mode-choice-inner">
+                        <div class="mode-choice-header">
+                            <span class="mode-badge">Option C</span>
+                            <span class="radio-indicator" aria-hidden="true"></span>
+                        </div>
+                        <h2>Hybrid Ritual</h2>
+                        <p>
+                            Keep both physical slips and your digital ledger. On each individual night, choose whether you are releasing tonight&rsquo;s wish in physical fire or digital flame.
+                        </p>
+                        <ul class="mode-features">
+                            <li>Per-night choice of physical or digital</li>
+                            <li>Tracks exact method used each night</li>
+                            <li>Unified 12-night release history</li>
+                        </ul>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Configurable 12-Night Schedule -->
+            <div class="schedule-config-box">
+                <div class="schedule-header">
+                    <h2>Configure Your 12-Night Schedule</h2>
+                    <p>Different households observe different starting nights. Choose a preset or any custom start date.</p>
+                </div>
+
+                <div class="schedule-presets">
+                    <button type="button" class="preset-chip" data-preset="today">Begin Tonight</button>
+                    <button type="button" class="preset-chip" data-preset="solstice">Winter Solstice (Dec 21)</button>
+                    <button type="button" class="preset-chip" data-preset="rauhnaechte">Rauhn&auml;chte (Dec 25)</button>
+                    <button type="button" class="preset-chip" data-preset="newyear">New Year&rsquo;s Eve (Dec 31)</button>
+                </div>
+
+                <div class="schedule-inputs-row">
+                    <div class="field-group">
+                        <label for="ritualStartDate">Night 01 Start Date</label>
+                        <input type="date" id="ritualStartDate" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="ritualEveningHour">Preferred Evening Hour</label>
+                        <select id="ritualEveningHour">
+                            <option value="18">6:00 PM (Dusk)</option>
+                            <option value="19">7:00 PM</option>
+                            <option value="20" selected>8:00 PM (Candlelight)</option>
+                            <option value="21">9:00 PM</option>
+                            <option value="22">10:00 PM</option>
+                            <option value="0">Anytime each calendar day</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="checkbox-inline" for="flexibleTimingToggle">
+                            <input type="checkbox" id="flexibleTimingToggle" checked>
+                            <span>Allow flexible evening window (so different timezones or late nights never lock you out)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="schedule-preview" id="schedulePreview" aria-live="polite">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <div class="centered-cta-block">
+                <button type="submit" class="btn btn-primary btn-large" id="saveRitualConfigBtn">Enter the Nightly Sanctuary</button>
+                <div class="btn-row centered" style="margin-top: 1rem;">
+                        <button type="button" class="btn btn-outline-light" onclick="downloadRitualCalendar()">
+                            Add 13-Day Reminders to Calendar
+                        </button>
+                        <button type="button" class="btn btn-outline-light" onclick="copyMySanctuaryLink(this)">
+                            Copy My Sanctuary Link
+                        </button>
+                    </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ritual.js') }}"></script>
+{% endblock %}

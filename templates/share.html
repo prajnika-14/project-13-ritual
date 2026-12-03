@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Shareable Ritual Keepsakes — Project 13{% endblock %}
+
+{% block content %}
+<section class="section-parchment">
+    <div class="container">
+        <div class="section-header-centered">
+            <p class="eyebrow">Instagram &amp; Keepsake Studio (9:16)</p>
+            <h1 class="section-title">Share Your Ritual Journey</h1>
+            <p class="section-intro">
+                Generate serene, editorial 9:16 story cards in Project 13&rsquo;s signature plum, ivory, and gold palette. Private wishes are never shown unless you explicitly choose the Final Wish template.
+            </p>
+        </div>
+
+        <div class="share-studio-grid">
+            <!-- Controls -->
+            <div class="share-controls-panel">
+                <h2>1. Choose a Keepsake Template</h2>
+                <div class="template-selector-list">
+                    <button type="button" class="template-choice-btn active" data-template="released12">
+                        <strong>&ldquo;I released my 12 wishes&rdquo;</strong>
+                        <span>Celebrates completing the 12 nights without revealing private text.</span>
+                    </button>
+                    <button type="button" class="template-choice-btn" data-template="countdown">
+                        <strong>Nightly Progress Countdown</strong>
+                        <span>Shows your current night (e.g., Night 04 of 12) in candlelight.</span>
+                    </button>
+                    <button type="button" class="template-choice-btn" data-template="invitation">
+                        <strong>Ritual Invitation</strong>
+                        <span>&ldquo;13 wishes. 12 entrusted to the universe. 1 entrusted to you.&rdquo;</span>
+                    </button>
+                    <button type="button" class="template-choice-btn" data-template="finalWish" id="finalWishTemplateBtn">
+                        <strong>My Final Guiding Wish (Opt-In)</strong>
+                        <span>Reveals your 13th wish only when explicitly chosen by you.</span>
+                    </button>
+                </div>
+
+                <h2>2. Download or Share Link</h2>
+                <div class="stack-buttons">
+                    <button type="button" class="btn btn-primary btn-full" id="downloadStoryPngBtn">Download 9:16 Story Image (PNG)</button>
+                    <button type="button" class="btn btn-outline btn-full" id="copyRitualLinkBtn">Copy Shareable Ritual Link</button>
+                </div>
+                <p class="small-note">
+                    Privacy guarantee: Exporting story graphics happens 100% locally in your browser using HTML5 Canvas.
+                </p>
+            </div>
+
+            <!-- Live 9:16 Preview -->
+            <div class="story-preview-column">
+                <div class="story-canvas-frame">
+                    <canvas id="storyCanvas" width="1080" height="1920" aria-label="9:16 Instagram Story preview"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/share.js') }}"></script>
+{% endblock %}

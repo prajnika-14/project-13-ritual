@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Project 13 — 13 Wishes. One Beautiful Year.{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION (Deep Plum Sanctuary) -->
+<section class="hero-section dark-plum-section">
+    <div class="celestial-backdrop" aria-hidden="true"></div>
+    <div class="container hero-grid">
+        <div class="hero-copy fade-in-up">
+            <p class="eyebrow gold-text">An Old-World New Year Tradition</p>
+            <h1 class="hero-title">13 wishes.<br>One beautiful year.</h1>
+            <p class="hero-subtitle">
+                Some things you leave to the universe. One thing you make happen.
+            </p>
+            <p class="hero-lead">
+                Write thirteen heartfelt intentions for the year ahead. Fold them away unseen. Over twelve quiet nights, release twelve to the flame—until only one remains in your hands to bring to life.
+            </p>
+            <div class="hero-cta-group">
+                <a href="{{ url_for('begin') }}" class="btn btn-gold" id="heroPrimaryCta">Begin your ritual</a>
+                <a href="#tradition" class="btn btn-outline-light">Discover the tradition</a>
+            </div>
+            <p class="hero-micro-note">No account required &middot; Private by design &middot; Symbolic &amp; universal</p>
+        </div>
+
+        <!-- Original SVG/CSS Atmospheric Hero Illustration: Parchment, Candlelight, Folded Wishes & Stars -->
+        <div class="hero-illustration fade-in-up delay-1" aria-hidden="true">
+            <div class="sanctuary-frame">
+                <div class="star-field">
+                    <span class="star-dot s1">&#10022;</span>
+                    <span class="star-dot s2">&#10023;</span>
+                    <span class="star-dot s3">&#10022;</span>
+                    <span class="star-dot s4">&#183;</span>
+                    <span class="star-dot s5">&#10022;</span>
+                </div>
+
+                <!-- Candle & Brass Holder -->
+                <div class="hero-candle-assembly">
+                    <div class="candle-halo"></div>
+                    <div class="candle-flame">
+                        <div class="flame-core"></div>
+                    </div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-wax-body"></div>
+                    <div class="candle-brass-dish"></div>
+                </div>
+
+                <!-- Folded Parchment Letters & Wax Seal -->
+                <div class="parchment-stack">
+                    <div class="folded-slip slip-back-2"></div>
+                    <div class="folded-slip slip-back-1"></div>
+                    <div class="folded-slip slip-front">
+                        <div class="slip-crease"></div>
+                        <div class="wax-seal-emblem">
+                            <span>XIII</span>
+                        </div>
+                        <p class="slip-inscription">Thirteen wishes,<br>sealed in quiet hope</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE TRADITION EXPLAINED (Warm Ivory Parchment) -->
+<section id="tradition" class="section-parchment">
+    <div class="container">
+        <div class="section-header-centered fade-in-up">
+            <p class="eyebrow">The Philosophy</p>
+            <h2 class="section-title">Why thirteen wishes?</h2>
+            <p class="section-intro">
+                Rooted in European winter folklore and practiced around the world at the turn of the year, the 13 Wishes Ritual balances surrender with personal responsibility.
+            </p>
+        </div>
+
+        <div class="editorial-three-column">
+            <article class="editorial-pillar fade-in-up">
+                <span class="pillar-numeral">I</span>
+                <h3>Thirteen Intentions</h3>
+                <p>
+                    Before the new year begins, you sit quietly and write thirteen wishes—each on its own slip of paper. Once written, every slip is folded identically so none can be told apart.
+                </p>
+            </article>
+
+            <article class="editorial-pillar fade-in-up delay-1">
+                <span class="pillar-numeral">II</span>
+                <h3>Twelve Entrusted to the Universe</h3>
+                <p>
+                    Across twelve consecutive nights, you draw one folded wish at random and burn it without reading what is inside. Letting go of control reminds us that not everything in life can be forced.
+                </p>
+            </article>
+
+            <article class="editorial-pillar fade-in-up delay-2">
+                <span class="pillar-numeral">III</span>
+                <h3>One Entrusted to You</h3>
+                <p>
+                    On the final morning, a single folded slip remains. You open it and read your thirteenth wish: the one intention you are personally responsible for nurturing through action all year long.
+                </p>
+            </article>
+        </div>
+
+        <blockquote class="editorial-quote fade-in-up">
+            &ldquo;13 wishes. 12 entrusted to the universe. 1 entrusted to you.&rdquo;
+        </blockquote>
+    </div>
+</section>
+
+<!-- THE 12-NIGHT JOURNEY TIMELINE (Darker Plum Section) -->
+<section class="section-dark-plum">
+    <div class="container">
+        <div class="section-header-centered fade-in-up">
+            <p class="eyebrow gold-text">The Rhythm of the Ritual</p>
+            <h2 class="section-title light-text">The Twelve-Night Journey</h2>
+            <p class="section-intro light-muted">
+                Whether you begin on December 21st, December 25th, New Year&rsquo;s Eve, or any twelve-night threshold you choose, the cadence remains unhurried and intimate.
+            </p>
+        </div>
+
+        <div class="journey-ledger">
+            <div class="journey-step fade-in-up">
+                <div class="step-marker">Preparation</div>
+                <div class="step-content">
+                    <h3>Write &amp; Seal Your Thirteen Wishes</h3>
+                    <p>Take ten unhurried minutes in our journal interface. Write thirteen honest wishes, fold them digitally, and seal the collection.</p>
+                </div>
+            </div>
+
+            <div class="journey-step fade-in-up">
+                <div class="step-marker">Nights 01 &ndash; 12</div>
+                <div class="step-content">
+                    <h3>One Blind Release Each Evening</h3>
+                    <p>Return each night by candlelight. One folded wish is chosen completely at random—never revealed—and released in flame or physical fire.</p>
+                </div>
+            </div>
+
+            <div class="journey-step fade-in-up">
+                <div class="step-marker">Day 13</div>
+                <div class="step-content">
+                    <h3>Unfold Your Guiding Wish</h3>
+                    <p>After twelve releases, open the sole surviving parchment. Carry that single wish into your Wish Vault with milestones and fortnightly reflections.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THREE WAYS TO PARTICIPATE (Warm Ivory) -->
+<section class="section-parchment">
+    <div class="container">
+        <div class="section-header-centered fade-in-up">
+            <p class="eyebrow">Flexible by Design</p>
+            <h2 class="section-title">Physical, Digital, or Hybrid</h2>
+            <p class="section-intro">
+                Honor the tactile warmth of real paper and matchstick, experience the ceremony digitally from anywhere, or blend both worlds night by night.
+            </p>
+        </div>
+
+        <div class="modes-grid">
+            <div class="mode-ledger-item fade-in-up">
+                <p class="mode-label">Option A</p>
+                <h3>Physical Ritual</h3>
+                <p>
+                    Write on real slips of paper at home. Use Project 13 as your private nightly countdown, blind-release tracker, and final wish journal—without ever typing your wishes online.
+                </p>
+            </div>
+
+            <div class="mode-ledger-item featured-mode fade-in-up delay-1">
+                <p class="mode-label">Option B</p>
+                <h3>Digital Ritual</h3>
+                <p>
+                    Inscribe all thirteen wishes in our antique digital ledger. Each night, light the virtual candle and watch a randomly chosen folded slip burn into golden embers.
+                </p>
+            </div>
+
+            <div class="mode-ledger-item fade-in-up delay-2">
+                <p class="mode-label">Option C</p>
+                <h3>Hybrid Ritual</h3>
+                <p>
+                    Traveling some nights, home by the hearth on others? Choose whether each night&rsquo;s release happens in physical flame or digital candlelight while keeping one unified history.
+                </p>
+            </div>
+        </div>
+
+        <div class="centered-cta-block fade-in-up">
+            <a href="{{ url_for('begin') }}" class="btn btn-primary btn-large">Begin your ritual</a>
+            <p class="small-muted-caption">Accessible to everyone, regardless of background, faith, or tradition.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Project 13 — The 13 Wishes Ritual{% endblock %}</title>
+    <meta name="description" content="13 wishes. 12 entrusted to the universe. 1 entrusted to you. An intimate digital sanctuary for the traditional 13 Wishes New Year ritual.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body class="page-{{ page|default('default') }}">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand-mark" aria-label="Project 13 Home">
+                <span class="brand-numeral">XIII</span>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-name">Project 13</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+                <span class="nav-toggle-line"></span>
+                <span class="nav-toggle-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="{{ url_for('index') }}" class="nav-link {% if page == 'landing' %}active{% endif %}">The Tradition</a>
+                <a href="{{ url_for('begin') }}" class="nav-link {% if page == 'begin' %}active{% endif %}">Begin</a>
+                <a href="{{ url_for('wishes') }}" class="nav-link {% if page == 'wishes' %}active{% endif %}" id="navWishesLink">13 Wishes</a>
+                <a href="{{ url_for('nightly') }}" class="nav-link {% if page == 'nightly' %}active{% endif %}" id="navNightlyLink">Nightly Ritual</a>
+                <a href="{{ url_for('vault') }}" class="nav-link {% if page == 'vault' %}active{% endif %}" id="navVaultLink">Wish Vault</a>
+                <button type="button" class="nav-account-btn" id="openAccountModalBtn" title="Optional Cloud Sync & Backup">
+                    <span class="status-dot" id="syncStatusDot"></span>
+                    <span id="accountNavLabel">Guest Sanctuary</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="ornamental-divider" aria-hidden="true">
+                <span class="line"></span>
+                <span class="star">&#10022;</span>
+                <span class="line"></span>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <p class="footer-logo">Project 13</p>
+                    <p class="footer-tagline">13 wishes. 12 entrusted to the universe. 1 entrusted to you.</p>
+                    <p class="symbolic-disclaimer">
+                        The 13 Wishes Ritual is a symbolic contemplative practice for personal reflection and intention-setting. It does not guarantee external outcomes or that wishes will come true.
+                    </p>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">The Ritual</h2>
+                    <ul>
+                        <li><a href="{{ url_for('about') }}">About the Ritual</a></li>
+                        <li><a href="{{ url_for('about') }}#how-it-works">How It Works</a></li>
+                        <li><a href="{{ url_for('nightly') }}">Nightly Sanctuary</a></li>
+                        <li><a href="{{ url_for('share') }}">Share Keepsakes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">Sanctuary &amp; Privacy</h2>
+                    <ul>
+                        <li><a href="{{ url_for('privacy') }}">Privacy Policy</a></li>
+                        <li><a href="{{ url_for('terms') }}">Terms of Use</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">Your Data</h2>
+                    <ul>
+                        <li><button type="button" class="footer-action-link" id="footerExportBtn">Export My Ritual Data (JSON)</button></li>
+                        <li><button type="button" class="footer-action-link danger" id="footerDeleteBtn">Delete All Local Data</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {{ current_year }} Project 13. Crafted for quiet winter nights.</p>
+                <p class="footer-privacy-note">Private by design. Your wishes are never published or shared without your explicit choice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Account & Data Sanctuary Modal -->
+    <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+        <div class="modal-sheet parchment-surface">
+            <button type="button" class="modal-close" id="closeAccountModalBtn" aria-label="Close dialog">&times;</button>
+            <p class="eyebrow">Sanctuary Storage &amp; Sync</p>
+            <h2 id="accountModalTitle" class="modal-title">Your Private Ritual Ledger</h2>
+            <p class="modal-desc">
+                Project 13 works completely without an account. Your wishes and progress are saved directly in this browser.
+            </p>
+
+            <div class="storage-summary-box" id="storageSummaryBox">
+                <div class="summary-row">
+                    <span>Current Mode</span>
+                    <strong id="modalModeDisplay">Guest (Local Browser)</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Ritual Stage</span>
+                    <strong id="modalStageDisplay">Not yet begun</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions-stack">
+                <button type="button" class="btn btn-secondary btn-full" id="modalExportBtn">Download Encrypted / JSON Backup</button>
+                <label class="btn btn-outline btn-full file-upload-label">
+                    Restore from Backup File
+                    <input type="file" id="modalImportInput" accept=".json" hidden>
+                </label>
+            </div>
+
+            <hr class="hairline-gold">
+
+            {% if app_config.supabase_enabled %}
+            <div id="supabaseAuthSection">
+                <h3 class="subsection-title">Optional Cloud Sync</h3>
+                <p class="small-note">
+                    Before migrating guest data into an account: your 13 wishes are encrypted locally in your browser before syncing so your private reflections remain yours alone.
+                </p>
+                <form id="cloudAuthForm" class="stack-form">
+                    <label for="authEmail">Email address</label>
+                    <input type="email" id="authEmail" required placeholder="you@example.com">
+                    <label for="authPassword">Passphrase / Password</label>
+                    <input type="password" id="authPassword" required minlength="8" placeholder="Minimum 8 characters">
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary" data-auth-action="signin">Sign In &amp; Sync</button>
+                        <button type="button" class="btn btn-secondary" id="cloudSignUpBtn">Create Account &amp; Migrate</button>
+                    </div>
+                </form>
+                <div id="cloudSignedInPanel" hidden>
+                    <p class="small-note">Signed in as <strong id="cloudUserEmail"></strong>.</p>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-primary" id="syncNowBtn">Sync Now</button>
+                        <button type="button" class="btn btn-outline" id="cloudSignOutBtn">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="cloud-offline-note">
+                <h3 class="subsection-title">Optional Cloud Sync</h3>
+                <p class="small-note">
+                    Cloud sync is currently inactive on this local instance (no Supabase credentials configured). Guest mode is fully active, and you can export or restore your ritual file anytime above.
+                </p>
+            </div>
+            {% endif %}
+
+            <div class="danger-zone">
+                <button type="button" class="text-danger-btn" id="modalResetBtn">Erase All Ritual Data from This Browser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div class="ritual-toast" id="ritualToast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+        window.PROJECT13_CONFIG = {{ app_config | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/ritual-sync.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/storage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

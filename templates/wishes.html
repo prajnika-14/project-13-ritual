@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Write Your 13 Wishes — Project 13{% endblock %}
+
+{% block content %}
+<section class="section-parchment journal-workspace">
+    <div class="container">
+        <!-- Top Progress Header -->
+        <div class="journal-top-bar">
+            <div>
+                <p class="eyebrow">The Handwritten Ledger</p>
+                <h1 class="journal-page-title">Your Thirteen Wishes</h1>
+            </div>
+            <div class="journal-progress-pill" aria-live="polite">
+                <span id="wishesCompletedCount">0</span> of 13 wishes completed
+            </div>
+        </div>
+
+        <!-- Subtle Progress Hairline -->
+        <div class="journal-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" id="wishesProgressBar">
+            <div class="journal-progress-fill" id="wishesProgressFill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Sealed State Banner (Shown if already sealed) -->
+        <div class="sealed-notice-banner" id="alreadySealedBanner" hidden>
+            <div>
+                <h2>Your 13 Wishes Are Folded &amp; Sealed</h2>
+                <p>To preserve the mystery of the ritual, individual wishes cannot be viewed while sealed. Continue to your ritual schedule or nightly sanctuary.</p>
+            </div>
+            <div class="btn-row">
+                <a href="{{ url_for('nightly') }}" class="btn btn-gold">Go to Nightly Ritual</a>
+                <a href="{{ url_for('ritual') }}" class="btn btn-outline-light">Ritual Settings</a>
+            </div>
+        </div>
+
+        <!-- Main Journal Writing Experience -->
+        <div class="journal-layout" id="journalWritingArea">
+            <!-- Left Folio Index: 13 Individual Paper Slips -->
+            <aside class="folio-index" aria-label="Wish Entries 1 to 13">
+                <p class="folio-index-label">Folio Slips</p>
+                <div class="folio-slips-list" id="folioSlipsList" role="tablist">
+                    <!-- Populated by wishes.js -->
+                </div>
+                <div class="folio-index-footer">
+                    <button type="button" class="text-link-btn" id="openReviewDrawerBtn">Review All 13 Slips</button>
+                </div>
+            </aside>
+
+            <!-- Active Single Parchment Sheet -->
+            <div class="active-parchment-stage">
+                <article class="parchment-sheet active-wish-sheet" id="activeWishSheet">
+                    <div class="sheet-top-meta">
+                        <span class="sheet-roman" id="sheetRomanNumeral">Wish I of XIII</span>
+                        <span class="sheet-status-tag" id="sheetStatusTag">Unwritten</span>
+                    </div>
+
+                    <div class="prompt-whisper-bar">
+                        <span class="whisper-label">Gentle prompt:</span>
+                        <span class="whisper-text" id="gentlePromptText">What do I want to experience?</span>
+                        <button type="button" class="whisper-cycle-btn" id="cyclePromptBtn" title="Show another reflection prompt">Another prompt &#8635;</button>
+                    </div>
+
+                    <label for="wishTextarea" class="visually-hidden">Write wish <span id="srWishNumber">1</span></label>
+                    <textarea
+                        id="wishTextarea"
+                        class="handwritten-input"
+                        rows="6"
+                        maxlength="400"
+                        placeholder="In the coming year, I wish..."
+                    ></textarea>
+
+                    <div class="sheet-bottom-meta">
+                        <span class="char-counter"><span id="wishCharCount">0</span> / 400</span>
+                        <span class="autosave-indicator" id="autosaveIndicator">Saved privately on this device</span>
+                    </div>
+
+                    <div class="sheet-navigation">
+                        <button type="button" class="btn btn-outline" id="prevWishBtn">&larr; Previous Slip</button>
+                        <button type="button" class="btn btn-primary" id="nextWishBtn">Fold &amp; Next Slip &rarr;</button>
+                    </div>
+                </article>
+
+                <!-- Completion & Sealing Threshold -->
+                <div class="sealing-threshold-card" id="sealingThresholdCard" hidden>
+                    <div class="wax-seal-emblem"><span>XIII</span></div>
+                    <h2>Thirteen wishes. Thirteen possibilities.</h2>
+                    <p>
+                        Every slip is filled. Once you seal your wishes, they will be folded identically and shuffled so that neither you nor anyone else knows which twelve will be released and which one will remain.
+                    </p>
+                    <div class="btn-row centered">
+                        <button type="button" class="btn btn-outline" id="reviewBeforeSealBtn">Review Before Sealing</button>
+                        <button type="button" class="btn btn-gold btn-large" id="sealWishesBtn">Seal my wishes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review All 13 Wishes Modal/Overlay -->
+        <div class="modal-backdrop" id="reviewWishesModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" hidden>
+            <div class="modal-sheet parchment-surface wide-modal">
+                <button type="button" class="modal-close" id="closeReviewModalBtn" aria-label="Close review">&times;</button>
+                <p class="eyebrow">Final Reading Before Folding</p>
+                <h2 id="reviewModalTitle" class="modal-title">Your Thirteen Wishes</h2>
+                <p class="modal-desc">Click any slip to edit it before sealing. Once sealed, the slips are folded shut until Day 13.</p>
+                <div class="review-slips-grid" id="reviewSlipsGrid"></div>
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-outline" id="closeReviewSecondaryBtn">Continue Editing</button>
+                    <button type="button" class="btn btn-gold" id="sealFromReviewBtn" disabled>Seal my wishes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wishes.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Final Wish Reveal — Project 13</title>
+    <meta name="description" content="13 wishes. 12 entrusted to the universe. 1 entrusted to you. An intimate digital sanctuary for the traditional 13 Wishes New Year ritual.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+</head>
+<body class="page-reveal">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a href="/" class="brand-mark" aria-label="Project 13 Home">
+                <span class="brand-numeral">XIII</span>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-name">Project 13</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+                <span class="nav-toggle-line"></span>
+                <span class="nav-toggle-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="/" class="nav-link ">The Tradition</a>
+                <a href="/begin" class="nav-link ">Begin</a>
+                <a href="/wishes" class="nav-link " id="navWishesLink">13 Wishes</a>
+                <a href="/nightly" class="nav-link " id="navNightlyLink">Nightly Ritual</a>
+                <a href="/vault" class="nav-link " id="navVaultLink">Wish Vault</a>
+                <button type="button" class="nav-account-btn" id="openAccountModalBtn" title="Optional Cloud Sync & Backup">
+                    <span class="status-dot" id="syncStatusDot"></span>
+                    <span id="accountNavLabel">Guest Sanctuary</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        
+<section class="dark-plum-section reveal-sanctuary">
+    <div class="celestial-backdrop" aria-hidden="true"></div>
+    <div class="container narrow-container">
+
+        <!-- Guard if fewer than 12 wishes released -->
+        <div class="sanctuary-notice-card" id="revealLockedCard" hidden>
+            <p class="eyebrow gold-text">Not Yet Unlocked</p>
+            <h1>Twelve Wishes Must Be Released First</h1>
+            <p id="revealLockedMessage">
+                You have released <span id="revealReleasedCount">0</span> of 12 wishes. Return each evening until only one folded slip remains.
+            </p>
+            <a href="/nightly" class="btn btn-gold">Return to Nightly Ritual</a>
+        </div>
+
+        <!-- Cinematic Final Reveal Stage -->
+        <div id="revealUnlockedStage" hidden>
+            <header class="reveal-header fade-in-up">
+                <p class="eyebrow gold-text">The Thirteenth Wish</p>
+                <h1 class="reveal-hero-title">One wish remains.</h1>
+                <p class="reveal-subtitle">
+                    Twelve intentions have been entrusted to the universe. Break the wax seal to read the single wish entrusted to you.
+                </p>
+            </header>
+
+            <!-- Interactive Unfolding Envelope / Parchment -->
+            <div class="unfolding-stage" id="unfoldingStage">
+                <div class="envelope-wrapper" id="finalEnvelope">
+                    <div class="envelope-flap"></div>
+                    <button type="button" class="break-seal-btn" id="breakWaxSealBtn" aria-label="Break wax seal and unfold your final wish">
+                        <span class="wax-seal-emblem large"><span>XIII</span></span>
+                        <span class="break-seal-caption">Touch to break the seal</span>
+                    </button>
+
+                    <!-- Unfolded Letter Inside -->
+                    <article class="unfolded-letter" id="unfoldedLetter" aria-live="polite">
+                        <p class="letter-eyebrow">Your Guiding Wish for 2027</p>
+
+                        <!-- Digital / Hybrid Mode Shows Actual Text -->
+                        <div id="digitalFinalWishDisplay">
+                            <blockquote class="final-wish-text" id="finalWishTextContent"></blockquote>
+                        </div>
+
+                        <!-- Physical Mode Allows Transcribing the Surviving Paper Slip -->
+                        <div id="physicalFinalWishInputBox" hidden>
+                            <p class="physical-reveal-prompt">
+                                Open the single folded slip remaining in your physical container and transcribe it below to keep it in your Wish Vault:
+                            </p>
+                            <textarea id="physicalFinalWishTextarea" class="handwritten-input compact" rows="3" placeholder="Write the wish from your final slip..."></textarea>
+                            <button type="button" class="btn btn-primary" id="savePhysicalFinalWishBtn">Save My Final Wish</button>
+                        </div>
+
+                        <p class="reveal-mantra">
+                            &ldquo;Your other twelve wishes have been released. This one is yours to nurture.&rdquo;
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Post-Reveal Action & Commitment Card -->
+            <div class="post-reveal-commitment parchment-surface" id="postRevealCommitment" hidden>
+                <h2>Make It Real This Year</h2>
+                <p>
+                    Unlike the twelve wishes you surrendered, this wish grows through your choices, patience, and small steps. Turn it into a living intention in your Wish Vault.
+                </p>
+
+                <form id="initialGoalForm" class="stack-form">
+                    <label for="firstMilestoneInput">First small step or milestone</label>
+                    <input type="text" id="firstMilestoneInput" placeholder="e.g., Dedicate Sunday mornings to practicing...">
+
+                    <label for="firstReflectionInput">Your opening reflection</label>
+                    <textarea id="firstReflectionInput" rows="3" placeholder="Why does this wish matter to me right now?"></textarea>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Save to My Wish Vault</button>
+                        <a href="/share?card=final" class="btn btn-outline">Create Keepsake Card</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="ornamental-divider" aria-hidden="true">
+                <span class="line"></span>
+                <span class="star">&#10022;</span>
+                <span class="line"></span>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <p class="footer-logo">Project 13</p>
+                    <p class="footer-tagline">13 wishes. 12 entrusted to the universe. 1 entrusted to you.</p>
+                    <p class="symbolic-disclaimer">
+                        The 13 Wishes Ritual is a symbolic contemplative practice for personal reflection and intention-setting. It does not guarantee external outcomes or that wishes will come true.
+                    </p>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">The Ritual</h2>
+                    <ul>
+                        <li><a href="/about">About the Ritual</a></li>
+                        <li><a href="/about#how-it-works">How It Works</a></li>
+                        <li><a href="/nightly">Nightly Sanctuary</a></li>
+                        <li><a href="/share">Share Keepsakes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">Sanctuary &amp; Privacy</h2>
+                    <ul>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Use</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h2 class="footer-heading">Your Data</h2>
+                    <ul>
+                        <li><button type="button" class="footer-action-link" id="footerExportBtn">Export My Ritual Data (JSON)</button></li>
+                        <li><button type="button" class="footer-action-link danger" id="footerDeleteBtn">Delete All Local Data</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Project 13. Crafted for quiet winter nights.</p>
+                <p class="footer-privacy-note">Private by design. Your wishes are never published or shared without your explicit choice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Account & Data Sanctuary Modal -->
+    <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+        <div class="modal-sheet parchment-surface">
+            <button type="button" class="modal-close" id="closeAccountModalBtn" aria-label="Close dialog">&times;</button>
+            <p class="eyebrow">Sanctuary Storage &amp; Sync</p>
+            <h2 id="accountModalTitle" class="modal-title">Your Private Ritual Ledger</h2>
+            <p class="modal-desc">
+                Project 13 works completely without an account. Your wishes and progress are saved directly in this browser.
+            </p>
+
+            <div class="storage-summary-box" id="storageSummaryBox">
+                <div class="summary-row">
+                    <span>Current Mode</span>
+                    <strong id="modalModeDisplay">Guest (Local Browser)</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Ritual Stage</span>
+                    <strong id="modalStageDisplay">Not yet begun</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions-stack">
+                <button type="button" class="btn btn-secondary btn-full" id="modalExportBtn">Download Encrypted / JSON Backup</button>
+                <label class="btn btn-outline btn-full file-upload-label">
+                    Restore from Backup File
+                    <input type="file" id="modalImportInput" accept=".json" hidden>
+                </label>
+            </div>
+
+            <hr class="hairline-gold">
+
+            
+            <div class="cloud-offline-note">
+                <h3 class="subsection-title">Optional Cloud Sync</h3>
+                <p class="small-note">
+                    Cloud sync is currently inactive on this local instance (no Supabase credentials configured). Guest mode is fully active, and you can export or restore your ritual file anytime above.
+                </p>
+            </div>
+            
+
+            <div class="danger-zone">
+                <button type="button" class="text-danger-btn" id="modalResetBtn">Erase All Ritual Data from This Browser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div class="ritual-toast" id="ritualToast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+        window.PROJECT13_CONFIG = {"server_time_utc": "2026-12-03T13:14:47.156569+00:00", "supabase_anon_key": "", "supabase_enabled": false, "supabase_url": ""};
+    </script>
+    <script src="/static/js/ritual-sync.js"></script>
+    <script src="/static/js/storage.js"></script>
+    <script src="/static/js/animations.js"></script>
+    <script src="/static/js/app.js"></script>
+    
+<script src="/static/js/ritual.js"></script>
+
+</body>
+</html>

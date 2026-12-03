@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Personal Wish Vault — Project 13{% endblock %}
+
+{% block content %}
+<section class="section-parchment vault-section">
+    <div class="container">
+        <div class="vault-header">
+            <div>
+                <p class="eyebrow">Your Year-Long Companion</p>
+                <h1 class="section-title">Personal Wish Vault</h1>
+            </div>
+            <div class="vault-meta">
+                <span class="vault-date-badge" id="vaultCompletionDate">Ritual in progress</span>
+                <a href="{{ url_for('share') }}" class="btn btn-outline">Share Keepsake</a>
+            </div>
+        </div>
+
+        <!-- Guiding Wish Hero Card -->
+        <div class="guiding-wish-ledger">
+            <div class="guiding-wish-header">
+                <span class="wax-seal-emblem small"><span>1</span></span>
+                <div>
+                    <p class="eyebrow">The Wish Entrusted to You</p>
+                    <h2 class="guiding-wish-quote" id="vaultFinalWishText">
+                        Complete your 12 nights of release to unlock your guiding wish here.
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Goal Progress Slider -->
+            <div class="goal-progress-panel">
+                <div class="progress-label-row">
+                    <label for="goalProgressRange">How nurtured does this wish feel?</label>
+                    <strong id="goalProgressPercent">0%</strong>
+                </div>
+                <input type="range" id="goalProgressRange" min="0" max="100" step="5" value="0" class="gold-range-slider">
+            </div>
+        </div>
+
+        <!-- Two-Column Journal & Milestones Layout -->
+        <div class="vault-two-col">
+            <!-- Milestones Column -->
+            <div class="vault-ledger-box">
+                <h2>Milestones &amp; Gentle Steps</h2>
+                <p class="box-sub">Break your wish into unhurried, meaningful actions.</p>
+
+                <form id="addMilestoneForm" class="inline-add-form">
+                    <input type="text" id="newMilestoneInput" placeholder="Add a milestone..." required maxlength="180">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+
+                <ul class="milestones-list" id="vaultMilestonesList">
+                    <li class="empty-list-note">No milestones yet. Add one small step above.</li>
+                </ul>
+            </div>
+
+            <!-- Monthly Reflections & Journal Entries -->
+            <div class="vault-ledger-box">
+                <h2>Monthly Reflections</h2>
+                <p class="box-sub">Return throughout the year to record how your wish is unfolding.</p>
+
+                <form id="addReflectionForm" class="stack-form">
+                    <div class="field-row">
+                        <label for="reflectionMonthSelect" class="visually-hidden">Month</label>
+                        <select id="reflectionMonthSelect">
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                    <textarea id="reflectionEntryText" rows="3" placeholder="What shifted this month? What small step did you take?" required maxlength="1000"></textarea>
+                    <button type="submit" class="btn btn-primary">Record Reflection</button>
+                </form>
+
+                <div class="reflections-feed" id="vaultReflectionsFeed">
+                    <p class="empty-list-note">Your journal entries will gather here across the seasons.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional Fortnightly Gentle Messages -->
+        <div class="fortnightly-sanctuary-box" id="fortnightlyPrefsBox">
+            <div class="fortnightly-header">
+                <div>
+                    <p class="eyebrow">Optional Year-Round Companion</p>
+                    <h2>Fortnightly Thoughtful Whispers</h2>
+                    <p>
+                        Beginning after your ritual completes, receive a quiet note roughly once every two weeks—never a streak counter or guilt-inducing reminder.
+                    </p>
+                </div>
+                <label class="switch-toggle" for="enableFortnightlyToggle">
+                    <input type="checkbox" id="enableFortnightlyToggle">
+                    <span class="switch-label">Enable gentle check-ins</span>
+                </label>
+            </div>
+
+            <blockquote class="whisper-sample">
+                &ldquo;Some wishes take time. That&rsquo;s okay.&rdquo;
+            </blockquote>
+
+            <div class="fortnightly-settings-grid" id="fortnightlyDetailsPanel" hidden>
+                <div class="field-group">
+                    <label for="notifChannelSelect">Delivery Channel</label>
+                    <select id="notifChannelSelect">
+                        <option value="browser">Browser Notification (when permitted)</option>
+                        <option value="email">Email Digest (Optional Account)</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="notifFrequencySelect">Cadence</label>
+                    <select id="notifFrequencySelect">
+                        <option value="14" selected>Every 14 days (Fortnightly)</option>
+                        <option value="30">Once a month</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="quietHoursStart">Quiet Hours Start</label>
+                    <input type="time" id="quietHoursStart" value="21:00">
+                </div>
+                <div class="field-group">
+                    <label for="quietHoursEnd">Quiet Hours End</label>
+                    <input type="time" id="quietHoursEnd" value="09:00">
+                </div>
+                <div class="field-group full-span">
+                    <button type="button" class="btn btn-secondary" id="saveNotificationPrefsBtn">Save Gentle Check-In Preferences</button>
+                    <span class="small-note" id="notifPermissionStatus">Permission is only requested when you explicitly save browser notifications.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vault.js') }}"></script>
+{% endblock %}
