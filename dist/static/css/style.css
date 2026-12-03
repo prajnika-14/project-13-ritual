@@ -2195,46 +2195,68 @@ a {
     }
 }
 
-/* Mobile Layout Fix — Keep Submit Buttons Visible */
+/* Mobile Fix for Wishes Page (.journal-layout) — Only applies below 768px */
 @media (max-width: 768px) {
-    body {
-        overflow-x: clip;
-    }
-
-    .wish-card, .card, form {
+    html, body {
         max-width: 100%;
+        overflow-x: hidden;
     }
 
-    /* Make the 13 wish tabs scroll horizontally inside their own box */
-    .folio-slips-list, .slip-tabs, [role="tablist"] {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+    /* Stack the 2-column journal layout into 1 vertical column on phones */
+    .journal-layout {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .folio-index,
+    .active-parchment-stage,
+    .parchment-sheet,
+    .sealing-threshold-card,
+    .sealed-notice-banner,
+    .journal-top-bar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Make the 13 Folio Slips scroll smoothly inside their box */
+    .folio-slips-list {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
-        max-width: 100%;
-        gap: 8px;
-        padding-bottom: 6px;
+        gap: 8px !important;
+        padding-bottom: 6px !important;
+        max-width: 100% !important;
     }
 
-    .folio-slips-list > *, .slip-tabs > *, [role="tablist"] > * {
-        flex: 0 0 auto;
-        white-space: nowrap;
+    .folio-slips-list > * {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
-    /* Stack action & submit buttons cleanly on narrow screens */
-    .btn-row, .wish-actions, .form-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        width: 100%;
+    /* Keep Previous Slip + Fold & Next Slip side-by-side or stacked cleanly inside the sheet */
+    .sheet-navigation {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        width: 100% !important;
     }
 
-    .btn-row .btn, .wish-actions .btn, .form-actions .btn, button[type="submit"] {
-        width: 100%;
-        max-width: 100%;
-        display: block;
-        visibility: visible;
-        opacity: 1;
+    .sheet-navigation .btn {
+        flex: 1 1 auto !important;
+        text-align: center !important;
+    }
+
+    .prompt-whisper-bar,
+    .sheet-bottom-meta,
+    .journal-top-bar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
     }
 }
